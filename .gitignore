@@ -1,0 +1,16 @@
+# Maven build output
+target/
+
+# Compiled Java classes
+*.class
+
+# macOS
+.DS_Store
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
