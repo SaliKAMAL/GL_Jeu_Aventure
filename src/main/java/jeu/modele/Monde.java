@@ -104,7 +104,7 @@ public class Monde {
         tresor.ajouterMur(new Position(1, 1));
         tresor.ajouterMur(new Position(5, 1));
 
-        entree.setPnjAmical(new PNJAmical(new Position(3, 2)));
+        entree.setPnjAmical(new PNJAmical(new Position(2, 2)));
         donjon.setPnjHostile(new PNJHostile(new Position(7, 3)));
         tresor.setTresor(new Tresor(new Position(3, 1)));
 

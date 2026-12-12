@@ -1,51 +1,97 @@
 package jeu.modele;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Inventaire {
-    private int capaciteMaximale = 5;
-    private List<Objet> objets;
+
+    private static final int CAPACITE_MAXIMALE = 5;
+
+    private final List<Objet> objets;
 
     public Inventaire() {
-        this.capaciteMaximale = capaciteMaximale;
         this.objets = new ArrayList<>();
     }
 
-    public boolean ajouter(Objet o) {
-        if (estPlein() || o == null) return false;
-        objets.add(o);
+    /**
+     * Ajoute un objet si l'inventaire possède une place disponible.
+     *
+     * @return true si l'objet a été ajouté, false sinon.
+     */
+    public boolean ajouter(Objet objet) {
+        if (objet == null || estPlein() || objets.contains(objet)) {
+            return false;
+        }
+
+        objets.add(objet);
         return true;
     }
 
+    /**
+     * Retire un objet recherché par son identifiant ou son nom.
+     *
+     * @return l'objet retiré, ou null s'il est introuvable.
+     */
     public Objet enlever(String nom) {
-        for(Objet o : objets){
-            if (o.getId().equalsIgnoreCase(nom) || o.getNom().equalsIgnoreCase(nom)){
-                objets.remove(o);
-                return o;   
-            };
+        if (nom == null || nom.isBlank()) {
+            return null;
         }
+
+        Iterator<Objet> iterator = objets.iterator();
+
+        while (iterator.hasNext()) {
+            Objet objet = iterator.next();
+
+            if (correspond(objet, nom)) {
+                iterator.remove();
+                return objet;
+            }
+        }
+
         return null;
     }
 
+    /**
+     * Recherche un objet sans le retirer de l'inventaire.
+     */
     public Objet rechercher(String nom) {
-        for(Objet o : objets){
-            if (o.getId().equalsIgnoreCase(nom) || o.getNom().equalsIgnoreCase(nom)){
-                return o;
-            };
+        if (nom == null || nom.isBlank()) {
+            return null;
         }
+
+        for (Objet objet : objets) {
+            if (correspond(objet, nom)) {
+                return objet;
+            }
+        }
+
         return null;
     }
 
+    /**
+     * Vérifie si l'inventaire a atteint sa capacité maximale.
+     */
     public boolean estPlein() {
-        return (objets.size() >= capaciteMaximale);
+        return objets.size() >= CAPACITE_MAXIMALE;
     }
 
+    /**
+     * Retourne une liste non modifiable des objets transportés.
+     */
     public List<Objet> getObjets() {
-        return objets;
+        return List.copyOf(objets);
     }
 
     public int getCapaciteMaximale() {
-        return capaciteMaximale;
+        return CAPACITE_MAXIMALE;
+    }
+
+    /**
+     * Compare un identifiant ou un nom sans tenir compte de la casse.
+     */
+    private boolean correspond(Objet objet, String nom) {
+        return objet.getId().equalsIgnoreCase(nom)
+            || objet.getNom().equalsIgnoreCase(nom);
     }
 }

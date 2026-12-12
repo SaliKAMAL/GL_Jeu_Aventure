@@ -164,7 +164,28 @@ public class Partie {
     }
 
     public boolean choisirCleInitiale(int choix) {
+
         if (etat != EtatPartie.EN_COURS || !dialogueEnCours) {
+            return false;
+        }
+
+        if (salleActuelle == null || joueur == null) {
+            dialogueEnCours = false;
+            dernierMessage = "Dialogue impossible : partie non initialisée.";
+            notifierObservateurs();
+            return false;
+        }
+
+        PNJAmical pnj = salleActuelle.getPnjAmical();
+
+        if (pnj == null
+                || !joueur.getPosition().estAdjacente(pnj.getPosition())) {
+
+            dialogueEnCours = false;
+            dernierMessage =
+                "Dialogue interrompu : vous devez être à proximité du personnage amical.";
+
+            notifierObservateurs();
             return false;
         }
 
@@ -175,38 +196,64 @@ public class Partie {
             return true;
         }
 
-        String codeCle = null;
-        if (choix == 1) {
-            codeCle = "cle_bibliotheque";
-        } else if (choix == 2) {
-            codeCle = "cle_donjon";
-        } else {
-            dernierMessage = "Choix invalide. Saisissez 1, 2 ou 3.";
+        if (pnj.isChoixInitialEffectue()) {
+            dialogueEnCours = false;
+            dernierMessage = "Une première clé a déjà été choisie.";
             notifierObservateurs();
             return false;
+        }
+
+        String codeCle;
+
+        switch (choix) {
+            case 1:
+                codeCle = "cle_bibliotheque";
+                break;
+
+            case 2:
+                codeCle = "cle_donjon";
+                break;
+
+            default:
+                dernierMessage = "Choix invalide. Saisissez 1, 2 ou 3.";
+                notifierObservateurs();
+                return false;
         }
 
         if (joueur.getInventaire().estPlein()) {
             dialogueEnCours = false;
-            dernierMessage = "L'inventaire est plein. Libérez une place puis revenez me parler.";
+            dernierMessage =
+                "L'inventaire est plein. Libérez une place puis revenez me parler.";
+
             notifierObservateurs();
             return false;
         }
 
-        PNJAmical pnj = salleActuelle.getPnjAmical();
         Cle cle = pnj.donnerCle(codeCle);
-        if (cle != null) {
-            joueur.ramasser(cle);
+
+        if (cle == null) {
             dialogueEnCours = false;
-            dernierMessage = "Vous recevez : " + cle.getNom() + " (" + cle.getId() + ").";
+            dernierMessage = "Le personnage amical ne peut pas remettre cette clé.";
             notifierObservateurs();
-            return true;
+            return false;
+        }
+
+        boolean ajoutee = joueur.ramasser(cle);
+
+        if (!ajoutee) {
+            dialogueEnCours = false;
+            dernierMessage = "Impossible d'ajouter la clé à l'inventaire.";
+            notifierObservateurs();
+            return false;
         }
 
         dialogueEnCours = false;
-        dernierMessage = "Le personnage amical ne peut plus remettre cette clé.";
+
+        dernierMessage =
+            "Vous recevez : " + cle.getNom() + " (" + cle.getId() + ").";
+
         notifierObservateurs();
-        return false;
+        return true;
     }
 
     public boolean ramasserObjet(String nom) {
