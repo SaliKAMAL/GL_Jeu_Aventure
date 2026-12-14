@@ -1,201 +1,311 @@
-# Jeu d’aventure
+# Jeu d'aventure
 
-Projet universitaire de génie logiciel visant à analyser, concevoir et implémenter un jeu d’aventure orienté objet.
+Projet universitaire réalisé dans le cadre du module de **Génie Logiciel (INFO5)**.
 
-La première version sera développée en **Java avec Maven**, selon une architecture **Modèle–Vue–Contrôleur (MVC)**. Elle utilisera une interface textuelle, tout en conservant un modèle indépendant afin de permettre l’ajout ultérieur d’une interface graphique.
+L'objectif est d'analyser, concevoir et implémenter un jeu d'aventure orienté objet en **Java**, avec **Maven**, en respectant l'architecture **Modèle–Vue–Contrôleur (MVC)**.
 
-## Statut du projet
+L'application propose une interface textuelle permettant au joueur d'explorer plusieurs salles, d'interagir avec son environnement et de progresser jusqu'à la découverte d'un trésor.
 
-> Projet en phase d’analyse et de spécification.
+## 1. État d'avancement
 
-Les règles principales du jeu ont été définies. Les cas d’utilisation, les diagrammes UML et le modèle d’analyse sont en cours d’élaboration.
+La version textuelle du jeu est fonctionnelle.
 
-## Objectif du jeu
+Les principales fonctionnalités ont été implémentées et les deux parcours d'exploration ont été validés manuellement jusqu'à la victoire.
 
-Le joueur explore un monde composé de quatre salles reliées par des portes verrouillées. Pour atteindre le trésor, le joueur doit :
+La dernière exécution complète des tests automatisés a donné :
 
-- se déplacer entre les salles ;
-- observer son environnement ;
-- dialoguer avec un personnage non joueur amical ;
-- récupérer, transporter, utiliser et déposer des objets ;
-- gérer un inventaire limité à cinq objets ;
-- trouver et utiliser les clés associées aux portes ;
-- éviter un personnage hostile ;
-- utiliser éventuellement un objet d’étourdissement ;
-- atteindre la salle finale et interagir avec le trésor.
+- **54 tests JUnit exécutés**
+- **0 échec**
+- **0 erreur**
+- **BUILD SUCCESS**
 
-La partie est gagnée lorsque le joueur interagit avec le trésor. Elle est perdue si le personnage hostile atteint la même position que le joueur.
+Le projet est actuellement en phase de vérification finale de la cohérence entre les diagrammes UML, le code source et la documentation.
 
-## Périmètre de la version minimale
+## 2. Objectif du jeu
 
-La première version comprendra :
+Le joueur explore un monde composé de quatre salles :
 
-- quatre salles créées manuellement ;
-- un joueur ;
-- un PNJ amical ;
-- un PNJ hostile ;
-- plusieurs portes verrouillées et leurs clés ;
-- un inventaire de cinq emplacements ;
-- un objet d’étourdissement consommable ;
-- un trésor ;
-- une interface textuelle ;
-- une architecture MVC ;
-- des tests portant sur les principales règles métier.
-
-Les fonctionnalités suivantes sont considérées comme des extensions éventuelles :
-
-- interface graphique en deux dimensions ;
-- génération aléatoire des salles ;
-- mode chronométré ;
-- ennemis ou objets supplémentaires ;
-- dialogues plus complexes ;
-- plusieurs niveaux ;
-- sauvegarde et chargement d’une partie.
-
-## Règles principales
-
-- Une seule salle est chargée à la fois.
-- Le joueur peut revenir dans les salles déjà visitées.
-- Chaque porte est initialement verrouillée et possède une clé correspondante.
-- Une porte déverrouillée reste définitivement déverrouillée.
-- Une clé disparaît après le déverrouillage réussi de la porte correspondante.
-- Le joueur peut transporter au maximum cinq objets.
-- Le joueur peut déposer un objet puis le récupérer ultérieurement.
-- Le PNJ hostile se déplace après chaque déplacement valide du joueur.
-- Le contact avec le PNJ hostile provoque une défaite immédiate.
-- L’objet d’étourdissement est consommé immédiatement après son utilisation et empêche le PNJ hostile d’effectuer ses deux prochains déplacements.
-- Le joueur doit interagir explicitement avec le trésor pour gagner.
-
-## Progression prévue
-
-Le monde est organisé autour de quatre salles :
-
-1. **Salle d’entrée** : point de départ et présence du PNJ amical ;
-2. **Bibliothèque abandonnée** : exploration et récupération d’une clé ;
-3. **Donjon** : présence du PNJ hostile et de l’objet d’étourdissement ;
+1. **Salle d'entrée** : point de départ et présence du personnage amical.
+2. **Bibliothèque abandonnée** : exploration et récupération d'une clé.
+3. **Donjon** : présence du personnage hostile et de l'objet d'étourdissement.
 4. **Salle du trésor** : objectif final du jeu.
 
-Le PNJ amical propose initialement au joueur une clé permettant d’explorer en premier la bibliothèque ou le donjon. Ce choix modifie l’ordre d’exploration, sans empêcher l’accès ultérieur aux autres salles.
+Le joueur doit récupérer les clés nécessaires, déverrouiller les portes et éviter le personnage hostile pour atteindre le trésor.
 
-Après la visite des deux salles d’exploration, le joueur peut obtenir la clé finale, ouvrir la salle du trésor et terminer le jeu.
+Lors du premier dialogue, le personnage amical propose une clé permettant de commencer l'exploration par la bibliothèque ou par le donjon.
 
-## Technologies envisagées
+Après avoir visité les deux salles, le joueur peut obtenir la clé finale auprès du personnage amical.
 
-- **Langage** : Java ;
-- **Gestion du projet et compilation** : Maven ;
-- **Architecture** : MVC ;
-- **Tests** : JUnit ;
-- **Modélisation UML** : PlantUML et/ou Visual Paradigm ;
-- **Gestion de versions et collaboration** : Git et GitHub.
+La partie est gagnée lorsque le joueur interagit avec le trésor.
 
-Les versions exactes du JDK, de Maven et des dépendances seront précisées au début de l’implémentation.
+Elle est perdue si le personnage hostile atteint la même position que le joueur.
 
-## Architecture prévue
+## 3. Fonctionnalités implémentées
 
-L’application sera organisée selon l’architecture MVC :
+La version actuelle comprend :
 
-- **Modèle** : monde, salles, joueur, PNJ, objets, inventaire, portes, trésor et règles métier ;
-- **Vue** : affichage textuel et récupération des commandes ;
-- **Contrôleur** : interprétation des commandes et coordination des échanges entre le modèle et la vue.
+- quatre salles créées manuellement ;
+- des déplacements dans les quatre directions cardinales ;
+- l'observation de l'environnement ;
+- des portes verrouillées nécessitant des clés ;
+- la possibilité de revenir dans les salles précédentes ;
+- un inventaire limité à cinq objets ;
+- le ramassage, le dépôt et l'utilisation d'objets ;
+- un personnage amical proposant un choix de dialogue ;
+- un personnage hostile poursuivant le joueur ;
+- un objet permettant d'étourdir temporairement le personnage hostile ;
+- des conditions de victoire, de défaite et d'abandon ;
+- une interface textuelle ;
+- une architecture MVC ;
+- des tests automatisés avec JUnit.
 
-Le modèle ne devra dépendre ni du terminal ni d’une future interface graphique.
+### Principales règles
 
-## Commandes prévues
+- Chaque porte est initialement verrouillée.
+- Une porte déverrouillée reste définitivement accessible.
+- Une clé est consommée après un déverrouillage réussi.
+- Le joueur peut transporter au maximum cinq objets.
+- Un objet déposé peut être récupéré ultérieurement.
+- Le personnage hostile se déplace après chaque déplacement valide du joueur dans le donjon.
+- Le contact avec le personnage hostile provoque une défaite immédiate.
+- L'objet d'étourdissement est consommé immédiatement après utilisation et empêche le personnage hostile d'effectuer ses deux prochains déplacements.
+- Le joueur doit interagir explicitement avec le trésor pour gagner.
 
-La première interface textuelle devrait proposer les commandes suivantes :
+## 4. Technologies et outils
+
+| Technologie ou outil | Utilisation |
+|---|---|
+| Java | Développement orienté objet |
+| Apache Maven | Compilation, exécution et gestion du projet |
+| JUnit 5 | Tests automatisés |
+| draw.io (diagrams.net) | Modélisation UML |
+| Git | Gestion des versions |
+| GitHub | Collaboration et centralisation du projet |
+
+L'application ne nécessite aucune base de données.
+
+## 5. Architecture MVC
+
+L'application respecte l'architecture **Modèle–Vue–Contrôleur**.
+
+### Modèle : `jeu.modele`
+
+Le modèle regroupe les données et les règles métier du jeu.
+
+Il contient notamment :
+
+- `Partie`
+- `Monde`
+- `Salle`
+- `Position`
+- `Joueur`
+- `PNJAmical`
+- `PNJHostile`
+- `Inventaire`
+- `Objet`
+- `Cle`
+- `ObjetEtourdissement`
+- `Porte`
+- `Tresor`
+
+Le modèle ne dépend pas de l'interface textuelle.
+
+### Vue : `jeu.vue`
+
+La classe `VueTextuelle` est responsable de l'affichage :
+
+- des salles et de leurs grilles ;
+- des descriptions ;
+- des objets et de l'inventaire ;
+- des messages d'interaction ;
+- des conditions de victoire et de défaite.
+
+Elle implémente l'interface `ObservateurModele`.
+
+### Contrôleur : `jeu.controleur`
+
+La classe `ControleurJeu` :
+
+- lit les commandes saisies au clavier ;
+- interprète les actions demandées ;
+- appelle les méthodes correspondantes du modèle ;
+- coordonne le déroulement des interactions.
+
+### Communication MVC
+
+Lorsqu'une commande modifie l'état du jeu :
+
+1. Le contrôleur transmet l'action au modèle.
+2. Le modèle applique les règles métier.
+3. La classe `Partie` notifie les observateurs enregistrés.
+4. La vue consulte l'état du modèle et actualise l'affichage.
+
+Cette organisation permet d'ajouter ultérieurement une interface graphique sans modifier les règles métier.
+
+## 6. Compilation et exécution
+
+### Prérequis
+
+- Java JDK 17 ou supérieur ;
+- Apache Maven 3.8 ou supérieur ;
+- un terminal en ligne de commande.
+
+Vérifier les installations :
+
+```bash
+java -version
+mvn -version
+```
+
+### Compilation
+
+Depuis la racine du projet :
+
+```bash
+mvn clean compile
+```
+
+### Exécution
+
+```bash
+mvn exec:java -Dexec.mainClass=jeu.Main
+```
+
+### Tests automatisés
+
+```bash
+mvn clean test
+```
+
+La dernière exécution complète a validé 54 tests sans échec ni erreur.
+
+Aucune base de données, aucun identifiant et aucun mot de passe ne sont nécessaires.
+
+Pour les instructions officielles de compilation et d'exécution, consulter `readme.txt`.
+
+## 7. Commandes du jeu
+
+| Commande | Description |
+|---|---|
+| `demarrer` | Démarrer une partie |
+| `aller nord` | Se déplacer vers le nord |
+| `aller sud` | Se déplacer vers le sud |
+| `aller est` | Se déplacer vers l'est |
+| `aller ouest` | Se déplacer vers l'ouest |
+| `observer` | Observer la salle actuelle |
+| `inventaire` | Consulter l'inventaire |
+| `ramasser <objet>` | Ramasser un objet |
+| `deposer <objet>` | Déposer un objet |
+| `utiliser <objet>` | Utiliser un objet |
+| `interagir` | Interagir avec un élément adjacent |
+| `aide` | Afficher l'aide |
+| `quitter` | Quitter la partie |
+
+### Exemple de début de partie
 
 ```text
 demarrer
-aller nord
-aller sud
-aller est
 aller ouest
-observer
-inventaire
-ramasser <objet>
-deposer <objet>
-utiliser <objet>
 interagir
-aide
-quitter
+1
+inventaire
 ```
 
-La liste définitive sera précisée pendant la conception.
+Cet exemple permet de démarrer une partie, de parler au personnage amical, de choisir la clé de la bibliothèque et de consulter l'inventaire.
 
-## Organisation envisagée du dépôt
+### Identifiants des objets
+
+```text
+cle_bibliotheque
+cle_donjon
+cle_tresor
+etourdisseur
+```
+
+## 8. Organisation du projet
 
 ```text
 GL_Jeu_Aventure/
 ├── README.md
+├── readme.txt
 ├── pom.xml
-├── docs/
-│   ├── game-specification.md
-│   ├── domain-glossary.md
-│   ├── analyse/
-│   ├── conception/
-│   └── uml/
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   └── resources/
+│   │   └── java/
+│   │       └── jeu/
+│   │           ├── modele/
+│   │           ├── vue/
+│   │           ├── controleur/
+│   │           └── Main.java
 │   └── test/
 │       └── java/
-└── rapport/
-    └── rapport.pdf
+│           └── jeu/
+└── rapport.pdf
 ```
 
-Cette arborescence pourra évoluer pendant le projet.
+Les documents de spécification et les diagrammes UML servent de références pour maintenir la cohérence entre l'analyse, la conception et l'implémentation.
 
-## Documentation
+## 9. Tests et validation
 
-La documentation du projet sera progressivement ajoutée dans le répertoire `docs/` :
+Les tests automatisés portent principalement sur :
 
-- spécification fonctionnelle ;
-- glossaire du domaine ;
-- cas d’utilisation et descriptions détaillées ;
-- diagrammes de séquence système ;
-- diagramme de classes d’analyse ;
-- architecture MVC ;
-- diagramme de classes logicielles ;
-- diagrammes de séquence de conception ;
-- manuel utilisateur ;
-- bilan du projet.
+- `InventaireTest` : capacité, ajout, recherche et suppression ;
+- `PorteTest` : verrouillage, déverrouillage et destinations ;
+- `PNJHostileTest` : poursuite, obstacles, étourdissement et collision ;
+- `PartieTest` : progression, clés, victoire et abandon ;
+- `ControleurJeuTest` : commandes et interactions.
 
-## Compilation et exécution
+Les deux parcours du jeu ont également été validés manuellement :
 
-Les instructions définitives seront ajoutées lorsque le squelette Maven sera disponible.
+- Bibliothèque → Donjon → Trésor ;
+- Donjon → Bibliothèque → Trésor.
 
-Commandes prévues :
+Les scénarios de défaite par collision ont aussi été vérifiés.
 
-```bash
-mvn clean test
-mvn clean package
-java -jar target/jeu-aventure.jar
-```
+## 10. Documentation et livrables
 
-Ces commandes sont provisoires et pourront changer selon la configuration finale du fichier `pom.xml`.
+Le projet comprend une documentation d'analyse et de conception fondée sur UML.
 
-## Méthode de travail
+Le rapport final `rapport.pdf` regroupe les quatre parties demandées :
 
-Le projet suit les étapes suivantes :
+1. **Analyse** : acteurs, cas d'utilisation, séquences système et classes d'analyse.
+2. **Conception** : architecture MVC, classes logicielles, séquences de conception et états-transitions.
+3. **Manuel utilisateur** : installation, commandes et règles du jeu.
+4. **Bilan** : outils, organisation, difficultés, solutions et perspectives.
 
-1. définition du périmètre et des règles ;
-2. analyse des besoins ;
-3. création des diagrammes UML d’analyse ;
-4. conception de l’architecture MVC ;
-5. création du squelette Java/Maven ;
-6. implémentation de la version minimale ;
-7. tests et corrections ;
-8. mise en cohérence des diagrammes avec le code ;
-9. rédaction du rapport et du manuel utilisateur ;
-10. préparation de l’archive finale.
+Le rendu Moodle sera fourni sous forme d'une archive `.zip` ou `.tar.gz` contenant :
 
-## Équipe
+- `rapport.pdf` ;
+- `readme.txt` ;
+- `pom.xml` ;
+- les sources Java et les ressources nécessaires.
 
-Projet réalisé en groupe dans le cadre du module de génie logiciel.
+Le fichier `install_bd.sql` n'est pas nécessaire, car l'application n'utilise aucune base de données.
 
-Les noms des membres et la répartition définitive des responsabilités seront ajoutés après validation par l’équipe.
+## 11. Améliorations possibles
 
-## Licence
+Plusieurs fonctionnalités pourront être ajoutées ultérieurement :
 
-Ce dépôt est destiné à un projet universitaire. Aucune licence de réutilisation n’est actuellement définie.
+- une interface graphique 2D ;
+- de nouvelles salles ;
+- la génération aléatoire de cartes ;
+- plusieurs personnages hostiles ;
+- des comportements de poursuite plus élaborés ;
+- des dialogues plus complexes ;
+- de nouveaux objets ;
+- un mode chronométré ;
+- la sauvegarde et le chargement d'une partie.
+
+Ces fonctionnalités ne font pas partie de la version actuelle.
+
+## 12. Équipe
+
+Projet réalisé en binôme dans le cadre du module de Génie Logiciel (INFO5).
+
+Les contributions portent sur l'analyse, la conception UML, l'implémentation Java, les tests et la documentation.
+
+## 13. Licence
+
+Projet réalisé dans un cadre universitaire.
+
+Aucune licence de réutilisation n'est actuellement définie.
