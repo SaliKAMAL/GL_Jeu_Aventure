@@ -1,5 +1,5 @@
 ====================================================================
-Projet de Génie Logiciel (INFO3) — Jeu d'aventures
+Projet de Génie Logiciel (INFO5) — Jeu d'aventures
 Instructions de compilation et d'exécution
 ====================================================================
 
